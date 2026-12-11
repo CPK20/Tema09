@@ -12,7 +12,7 @@
 > 6. Sustituye las imágenes de `capturas/` por las tuyas, **con el mismo nombre**.
 > 7. Todo lo que va entre [corchetes] es un hueco: cámbialo por lo tuyo. Al terminar, borra este aviso.
 
-[Una o dos líneas: qué hay en esta carpeta y cómo se ve. Por ejemplo: abrir la carpeta en VS Code, pulsar **Go Live** y probarla con la consola abierta (F12).]
+En esta práctica he trabajado con eventos de JavaScript, expresiones regulares y cookies. 
 
 ## Capturas
 

@@ -188,6 +188,28 @@ function anotar3(e, fase) {
 //         e.stopPropagation(). Para que se vea, añade « → stopPropagation()» a la última línea:
 //         registro3.lastElementChild.append(" → stopPropagation()").
 
+const cajas = document.querySelectorAll("#exterior, #medio, #interior");
+
+cajas.forEach((caja) => {
+
+  caja.addEventListener("click", (e) => {
+    if (verCaptura.checked) {
+      anotar3(e, "captura");
+    }
+  }, true);
+
+  caja.addEventListener("click", (e) => {
+    anotar3(e, "burbujeo");
+
+    if (pararEnMedio.checked && e.currentTarget.id === "medio") {
+      e.stopPropagation();
+      registro3.lastElementChild.append(" stopPropagation()");
+      console.log("Propagación detenida en medio")
+    }
+
+  });
+
+});
 
 // ============================================================
 // Ejercicio 4 · Delegación: un solo manejador para toda la lista
@@ -207,12 +229,51 @@ function actualizarTotal() {
 //       Ojo: sin addEventListener. De los clics ya se encarga la lista.
 function crearIdea(texto) {
 
+  const li = document.createElement("li");
+  li.className = "list-group-item d-flex align-items-center gap-2";
+
+  const span = document.createElement("span");
+  span.className = "flex-grow-1";
+  span.textContent = texto;
+
+  const boton = document.createElement("button");
+  boton.type = "button";
+  boton.className = "btn-close";
+  boton.setAttribute("aria-label", "Borrar");
+
+  li.append(span, boton);
+  ideas.append(li);
+
+  console.log("Idea creada:", texto);
 }
 
 // TODO: submit de #formIdea: cancela el envío. Si #idea está vacía (trim), márcala con "is-invalid" (el aviso ya
 //       está en el HTML) y no sigas. Si no, quítale "is-invalid", llama a crearIdea(), vacía el formulario con
 //       e.target.reset() y llama a actualizarTotal().
 //       Y al escribir en #idea (evento input), quítale "is-invalid".
+
+document.querySelector("#formIdea").addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const texto = idea.value.trim();
+
+  if (texto === "") {
+    idea.classList.add("is-invalid");
+    console.log("la idea está vacia");
+    return;
+  }
+
+  idea.classList.remove("is-invalid");
+    crearIdea(texto);
+    e.target.reset();
+    actualizarTotal();
+
+    console.log("Idea añadida:", texto);
+  });
+
+  idea.addEventListener("input", (e) => {
+    e.target.classList.remove("is-invalid");
+  });
 
 // TODO: la delegación. UN solo manejador de click en #ideas, no uno en cada <li>:
 //       · const li = e.target.closest("li"); si es null, no hagas nada;
@@ -221,8 +282,24 @@ function crearIdea(texto) {
 //       · al final, actualizarTotal().
 //       Comprueba que funciona igual con las dos ideas del HTML que con las que añades.
 
-actualizarTotal();
+ideas.addEventListener("click", (e) => {
+  const li = e.target.closest("li");
 
+  if (li === null) {
+    return;
+  }
+  
+  if (e.target.classList.contains("btn-close")) {
+    li.remove();
+    console.log("Idea eliminada");
+  } else {
+    li.classList.toggle("text-decoration-line-through");
+    li.classList.toggle("text-body-secondary");
+    console.log("Estado de la idea modificado");
+  }
+
+actualizarTotal();
+});
 
 // ============================================================
 // Ejercicio 5 · Comprobador con expresiones regulares
